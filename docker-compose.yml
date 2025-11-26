@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  portfolio-api:
+    build: .
+    container_name: portfolio-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta un volumen para persistir la base de datos SQLite
+      - ./data:/app/data
+    environment:
+      # Variables de entorno (puedes añadir más según necesites)
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - portfolio-network
+
+networks:
+  portfolio-network:
+    driver: bridge
